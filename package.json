@@ -1,0 +1,101 @@
+{
+  "name": "@zernio/medusa-plugin",
+  "version": "0.1.0",
+  "description": "Zernio for Medusa: share products to Instagram, TikTok, X, LinkedIn, Facebook and 10+ more networks from the Medusa admin. Post now, schedule or draft, with templates, UTM tagging and auto-posts on new products, price drops and restocks.",
+  "author": "Zernio (https://zernio.com)",
+  "license": "MIT",
+  "files": [
+    ".medusa/server",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./workflows": "./.medusa/server/src/workflows/index.js",
+    "./.medusa/server/src/modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./modules/*": "./.medusa/server/src/modules/*/index.js",
+    "./providers/*": "./.medusa/server/src/providers/*/index.js",
+    "./*": "./.medusa/server/src/*.js",
+    "./admin": {
+      "import": "./.medusa/server/src/admin/index.mjs",
+      "require": "./.medusa/server/src/admin/index.js",
+      "default": "./.medusa/server/src/admin/index.js"
+    }
+  },
+  "keywords": [
+    "medusa-v2",
+    "medusa-plugin-integration",
+    "medusa-plugin-other",
+    "medusa-plugin",
+    "medusa",
+    "zernio",
+    "social-media",
+    "social-media-scheduler",
+    "instagram",
+    "tiktok",
+    "facebook",
+    "linkedin",
+    "twitter",
+    "pinterest",
+    "ecommerce"
+  ],
+  "scripts": {
+    "build": "medusa plugin:build",
+    "dev": "medusa plugin:develop",
+    "lint": "medusa lint",
+    "test": "node --import tsx --test \"src/**/__tests__/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prepack": "medusa plugin:build"
+  },
+  "devDependencies": {
+    "@medusajs/admin-sdk": "2.23.1",
+    "@medusajs/cli": "2.23.1",
+    "@medusajs/eslint-plugin": "2.23.1",
+    "@medusajs/framework": "2.23.1",
+    "@medusajs/icons": "2.23.1",
+    "@medusajs/medusa": "2.23.1",
+    "@medusajs/test-utils": "2.23.1",
+    "@medusajs/ui": "4.2.1",
+    "@swc/core": "^1.7.28",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.3.2",
+    "@types/react-dom": "^18.2.25",
+    "ajv": "^8.20.0",
+    "eslint": "^9.0.0",
+    "jiti": "^2.0.0",
+    "prop-types": "^15.8.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.18.5",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.2",
+    "vite": "^8.4.2",
+    "yalc": "^1.0.0-pre.53"
+  },
+  "peerDependencies": {
+    "@medusajs/admin-sdk": "^2.23.0",
+    "@medusajs/framework": "^2.23.0",
+    "@medusajs/icons": "^2.23.0",
+    "@medusajs/medusa": "^2.23.0",
+    "@medusajs/ui": "^4.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "npm@10.9.8",
+  "homepage": "https://zernio.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zernio-dev/medusa-plugin-zernio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zernio-dev/medusa-plugin-zernio/issues"
+  },
+  "dependencies": {
+    "@zernio/node": "^0.3.66"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
